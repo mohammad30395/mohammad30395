@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/mohammad-mahmudul-kabir-fahmid-316498306"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://tryhackme.com/p/mohammad2005"><img src="https://img.shields.io/badge/TryHackMe-212C42?style=for-the-badge&logo=tryhackme&logoColor=88CC14" alt="TryHackMe" /></a>
-  <a href="https://codeforces.com/profile/unsEEn-tErminat0r"><img src="https://img.shields.io/badge/Codeforces-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white" alt="Codeforces" /></a>
-  <a href="https://leetcode.com/u/ne1REIvFxC/"><img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=000000" alt="LeetCode" /></a>
-  <a href="https://www.codechef.com/users/codehunter3116"><img src="https://img.shields.io/badge/CodeChef-5B4638?style=for-the-badge&logo=codechef&logoColor=white" alt="CodeChef" /></a>
+  <a href="https://www.linkedin.com/in/mohammad-mahmudul-kabir-fahmid-316498306" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://tryhackme.com/p/mohammad2005" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/TryHackMe-212C42?style=for-the-badge&logo=tryhackme&logoColor=88CC14" alt="TryHackMe" /></a>
+  <a href="https://codeforces.com/profile/unsEEn-tErminat0r" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Codeforces-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white" alt="Codeforces" /></a>
+  <a href="https://leetcode.com/u/ne1REIvFxC/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=000000" alt="LeetCode" /></a>
+  <a href="https://www.codechef.com/users/codehunter3116" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/CodeChef-5B4638?style=for-the-badge&logo=codechef&logoColor=white" alt="CodeChef" /></a>
   <a href="mailto:mohammadmahmudulkabir-2023715983@cs.du.ac.bd"><img src="https://img.shields.io/badge/Email-238636?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
 
@@ -59,13 +59,13 @@ class Fahmid:
 
 <p align="center">
   <sub><strong>LIVE DEMOS</strong></sub><br />
-  <a href="https://vantage-robotics-simulation-suite.vercel.app"><img src="https://img.shields.io/badge/Vantage%20Robotics-238636?style=flat-square&logo=vercel&logoColor=white" alt="Vantage Robotics Live Demo" /></a>
-  <a href="https://ai-trip-planner-rho.vercel.app"><img src="https://img.shields.io/badge/AI%20Trip%20Planner-1F6FEB?style=flat-square&logo=vercel&logoColor=white" alt="AI Trip Planner Live Demo" /></a>
-  <a href="https://campus-medical-app.vercel.app"><img src="https://img.shields.io/badge/MediCampus-8957E5?style=flat-square&logo=vercel&logoColor=white" alt="MediCampus Live Demo" /></a>
-  <a href="https://echo-kickoff.vercel.app"><img src="https://img.shields.io/badge/Echo%20Kickoff-238636?style=flat-square&logo=vercel&logoColor=white" alt="Echo Kickoff Live Demo" /></a>
-  <a href="https://precision-kick-game-project.vercel.app"><img src="https://img.shields.io/badge/Precision%20Kick-1F6FEB?style=flat-square&logo=vercel&logoColor=white" alt="Precision Kick Live Demo" /></a>
-  <a href="https://safetyproof.vercel.app"><img src="https://img.shields.io/badge/SafetyProof%20AI-B45309?style=flat-square&logo=vercel&logoColor=white" alt="SafetyProof AI Live Demo" /></a>
-  <a href="https://threadeye-web.vercel.app"><img src="https://img.shields.io/badge/ThreadEye%20AI-0284C7?style=flat-square&logo=vercel&logoColor=white" alt="ThreadEye AI Live Demo" /></a>
+  <a href="https://vantage-robotics-simulation-suite.vercel.app" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Vantage%20Robotics-238636?style=flat-square&logo=vercel&logoColor=white" alt="Vantage Robotics Live Demo" /></a>
+  <a href="https://ai-trip-planner-rho.vercel.app" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/AI%20Trip%20Planner-1F6FEB?style=flat-square&logo=vercel&logoColor=white" alt="AI Trip Planner Live Demo" /></a>
+  <a href="https://campus-medical-app.vercel.app" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/MediCampus-8957E5?style=flat-square&logo=vercel&logoColor=white" alt="MediCampus Live Demo" /></a>
+  <a href="https://echo-kickoff.vercel.app" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Echo%20Kickoff-238636?style=flat-square&logo=vercel&logoColor=white" alt="Echo Kickoff Live Demo" /></a>
+  <a href="https://precision-kick-game-project.vercel.app" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Precision%20Kick-1F6FEB?style=flat-square&logo=vercel&logoColor=white" alt="Precision Kick Live Demo" /></a>
+  <a href="https://safetyproof.vercel.app" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/SafetyProof%20AI-B45309?style=flat-square&logo=vercel&logoColor=white" alt="SafetyProof AI Live Demo" /></a>
+  <a href="https://threadeye-web.vercel.app" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/ThreadEye%20AI-0284C7?style=flat-square&logo=vercel&logoColor=white" alt="ThreadEye AI Live Demo" /></a>
 </p>
 
 ---
