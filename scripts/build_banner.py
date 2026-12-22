@@ -1,64 +1,77 @@
 #!/usr/bin/env python3
-"""Programmatically generate assets/banner.svg with sub-pixel synchronized SMIL typing animation."""
+"""Programmatically generate assets/banner.svg with a left-aligned, zero-flash SMIL typewriter loop."""
 
 import html
 
-CHAR_W = 7.55
+FONT_SIZE = 13.4
+# Exact advance ratio for Menlo / DejaVu Sans Mono / Liberation Mono (1233 / 2048 em)
+CHAR_W = FONT_SIZE * (1233.0 / 2048.0)  # 8.06748 px
+
+PROMPT_X = 98.0
+TEXT_X = PROMPT_X + 20.0  # 118.0 — fixed left-aligned start for all 4 lines
+CLIP_X = TEXT_X - 1.0     # 117.0 — 1px left ink cushion
+
 TYPE_DT = 0.038
 ERASE_DT = 0.018
-PRE_PAD = 0.16
-POST_PAD = 0.16
+PRE_GAP = 0.20            # 0.20s post + 0.20s pre = 0.40s clean empty gap between every line
+POST_GAP = 0.20
 
 LINES = [
-    ("CSE Undergrad @ University of Dhaka", "#58a6ff", "#39d353", "#39d353", 1.85),
-    ("Cybersecurity • Security Analysis • Competitive Programming", "#39d353", "#58a6ff", "#58a6ff", 1.90),
-    ("Full-Stack Systems • 3D Simulations & Game Dev", "#79c0ff", "#39d353", "#39d353", 1.85),
-    ("Logic is my weapon, creativity is my armor, and the unknown is my battlefield.", "#e6edf3", "#58a6ff", "#39d353", 2.35),
+    ("CSE Undergrad @ University of Dhaka", "#58a6ff", "#39d353", 1.85),
+    ("Cybersecurity • Security Analysis • Competitive Programming", "#39d353", "#58a6ff", 1.90),
+    ("Full-Stack Systems • 3D Simulations & Game Dev", "#79c0ff", "#39d353", 1.85),
+    ("Logic is my weapon, creativity is my armor, and the unknown is my battlefield.", "#e6edf3", "#39d353", 2.35),
 ]
 
 
-def fmt_kt(t: float, total: float) -> str:
-    v = round(t / total, 5)
-    if v <= 0.0:
+def fmt_kt_float(kf: float) -> str:
+    if kf <= 0.0:
         return "0"
-    s = f"{v:.5f}".rstrip("0").rstrip(".")
-    return s
+    return f"{kf:.5f}".rstrip("0").rstrip(".")
 
 
-def build_banner(out_path: str):
-    # Compute exact timing schedule
+def build_banner(out_path: str = "assets/banner.svg"):
+    # Compute exact per-line timing windows
     line_windows = []
     t_curr = 0.0
-    for text, txt_col, prompt_col, cur_col, hold_s in LINES:
+    for text, txt_col, cur_col, hold_s in LINES:
         n = len(text)
         # Events: (local_offset, k_chars_visible)
+        # At local_offset=0.0, k=0 (during PRE_GAP, line opacity is strictly 0)
         events = [(0.0, 0)]
+        # k = 1 .. n typing steps
         for k in range(1, n + 1):
-            events.append((PRE_PAD + (k - 1) * TYPE_DT, k))
-        t_full = PRE_PAD + (n - 1) * TYPE_DT
+            events.append((PRE_GAP + (k - 1) * TYPE_DT, k))
+        t_full = PRE_GAP + (n - 1) * TYPE_DT
         t_erase_start = t_full + hold_s
-        for idx, k in enumerate(range(n - 1, -1, -1)):
-            events.append((t_erase_start + idx * ERASE_DT, k))
-        t_end = t_erase_start + (n - 1) * ERASE_DT + POST_PAD
+        # k = n-1 .. 0 backspace steps
+        for step_idx, k in enumerate(range(n - 1, -1, -1)):
+            events.append((t_erase_start + step_idx * ERASE_DT, k))
+        # Hold k=0 for POST_GAP so total inter-line empty gap is POST_GAP + PRE_GAP = 0.40s
+        slot_dur = t_erase_start + (n - 1) * ERASE_DT + POST_GAP
+
+        t_on = t_curr + PRE_GAP
+        t_off = t_curr + t_erase_start + (n - 1) * ERASE_DT
+
         line_windows.append({
             "text": text,
             "n": n,
             "txt_col": txt_col,
-            "prompt_col": prompt_col,
             "cur_col": cur_col,
-            "t0": t_curr,
-            "t1": t_curr + t_end,
+            "slot_t0": t_curr,
+            "slot_t1": t_curr + slot_dur,
+            "t_on": t_on,
+            "t_off": t_off,
             "events": [(t_curr + dt, k) for dt, k in events],
         })
-        t_curr += t_end
+        t_curr += slot_dur
 
-    total_dur = round(t_curr, 3)
+    total_dur = round(t_curr, 4)
 
-    # Geometry per line
     clip_defs = []
-    line_groups = []
+    text_elements = []
     indicator_rects = []
-    cursor_x_events = []
+    cursor_x_map = {}     # rounded_kt -> cursor_x_str
     cursor_fill_events = []
 
     ind_total_w = len(LINES) * 12 + (len(LINES) - 1) * 6
@@ -66,102 +79,101 @@ def build_banner(out_path: str):
 
     for idx, lw in enumerate(line_windows):
         n = lw["n"]
-        text_w = n * CHAR_W
-        block_w = 15.5 + text_w + 9.0
-        prompt_x = 450.0 - block_w / 2.0
-        text_x = prompt_x + 15.5
-        lw["prompt_x"] = prompt_x
-        lw["text_x"] = text_x
-        lw["text_w"] = text_w
 
-        # Discrete opacity schedule for strictly non-overlapping visibility
-        t0, t1 = lw["t0"], lw["t1"]
-        if idx == 0:
-            op_vals = "1;0"
-            op_kts = f"0;{fmt_kt(t1, total_dur)}"
-        elif idx == len(line_windows) - 1:
-            op_vals = "0;1"
-            op_kts = f"0;{fmt_kt(t0, total_dur)}"
-        else:
-            op_vals = "0;1;0"
-            op_kts = f"0;{fmt_kt(t0, total_dur)};{fmt_kt(t1, total_dur)}"
-
-        # ClipPath rect discrete width schedule
-        clip_pairs = []
-        if idx > 0:
-            clip_pairs.append((0.0, 0.0))
+        # Build deduplicated discrete keyTime -> k map for this line
+        kt_to_k = {0.0: 0}
         for et, k in lw["events"]:
-            w_val = 0.0 if k == 0 else (k * CHAR_W + 1.0)
-            clip_pairs.append((et, w_val))
-        if idx < len(line_windows) - 1:
-            clip_pairs.append((t1, 0.0))
+            kf = round(et / total_dur, 5)
+            if 0.0 <= kf < 1.0:
+                kt_to_k[kf] = k
 
-        # Deduplicate strictly increasing keyTimes (< 1.0)
+        sorted_kts = sorted(kt_to_k.keys())
+
+        # Verify exact kt_on (0 -> 1) and kt_off (1 -> 0) from quantized keyTimes
+        kt_on = None
+        kt_off = None
+        prev_k = 0
+        for kf in sorted_kts:
+            curr_k = kt_to_k[kf]
+            if prev_k == 0 and curr_k > 0 and kt_on is None:
+                kt_on = kf
+            if prev_k > 0 and curr_k == 0 and kt_on is not None and kt_off is None:
+                kt_off = kf
+            prev_k = curr_k
+
+        assert kt_on is not None and kt_off is not None and 0.0 < kt_on < kt_off < 1.0
+
+        # ClipPath discrete widths: strictly 0 whenever k == 0
         c_kts = []
         c_vals = []
-        last_k = -1.0
-        for et, wv in clip_pairs:
-            kf = round(et / total_dur, 5)
-            if kf >= 1.0 or kf <= last_k:
-                continue
-            c_kts.append("0" if kf == 0.0 else f"{kf:.5f}".rstrip("0").rstrip("."))
+        for kf in sorted_kts:
+            k = kt_to_k[kf]
+            if k == 0:
+                wv = 0.0
+            elif k == n:
+                wv = (TEXT_X - CLIP_X) + k * CHAR_W + 4.0  # Extra right cushion on full line
+            else:
+                wv = (TEXT_X - CLIP_X) + k * CHAR_W + 0.35
+            c_kts.append(fmt_kt_float(kf))
             c_vals.append("0" if wv == 0.0 else f"{wv:.1f}")
-            last_k = kf
+
+            # Record global cursor X at this exact quantized keyTime
+            cx = TEXT_X + k * CHAR_W + 2.0
+            cursor_x_map[kf] = f"{cx:.1f}"
 
         clip_defs.append(
             f'    <clipPath id="typeClip{idx}">\n'
-            f'      <rect x="{text_x - 0.8:.1f}" y="104" width="0" height="34">\n'
+            f'      <rect x="{CLIP_X:.1f}" y="104" width="0" height="34">\n'
             f'        <animate attributeName="width" calcMode="discrete" values="{";".join(c_vals)}" keyTimes="{";".join(c_kts)}" dur="{total_dur:.2f}s" repeatCount="indefinite"/>\n'
             f'      </rect>\n'
             f'    </clipPath>'
         )
 
+        # CRITICAL: opacity is 0 at t=0, flips to 1 ONLY at exact kt_on (when k=1), and back to 0 at exact kt_off (when k=0)
+        op_kts = f"0;{fmt_kt_float(kt_on)};{fmt_kt_float(kt_off)}"
         escaped_text = html.escape(lw["text"])
-        line_groups.append(
-            f'    <g opacity="0">\n'
-            f'      <animate attributeName="opacity" calcMode="discrete" values="{op_vals}" keyTimes="{op_kts}" dur="{total_dur:.2f}s" repeatCount="indefinite"/>\n'
-            f'      <text x="{prompt_x:.1f}" y="126" class="term-prompt" fill="{lw["prompt_col"]}">❯</text>\n'
-            f'      <text x="{text_x:.1f}" y="126" textLength="{text_w:.1f}" lengthAdjust="spacingAndGlyphs" clip-path="url(#typeClip{idx})" class="term-text" fill="{lw["txt_col"]}">{escaped_text}</text>\n'
-            f'    </g>'
+        text_elements.append(
+            f'    <text x="{TEXT_X:.1f}" y="126.5" opacity="0" clip-path="url(#typeClip{idx})" class="term-text" fill="{lw["txt_col"]}">{escaped_text}'
+            f'<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="{op_kts}" dur="{total_dur:.2f}s" repeatCount="indefinite"/>'
+            f'</text>'
         )
 
-        # Collect global cursor x & color transitions
-        cursor_fill_events.append((t0, lw["cur_col"]))
-        for et, k in lw["events"]:
-            cx = text_x + k * CHAR_W + 2.2
-            cursor_x_events.append((et, cx))
+        # Slot transitions for cursor accent color & 4-pill cycle indicator
+        slot_kf0 = round(lw["slot_t0"] / total_dur, 5)
+        slot_kf1 = round(lw["slot_t1"] / total_dur, 5)
+        cursor_fill_events.append((slot_kf0, lw["cur_col"]))
 
-        # Carousel progress indicator pill
         ix = ind_x0 + idx * 18.0
         active_col = lw["cur_col"]
         if idx == 0:
             ind_vals = f"{active_col};#21262d"
-            ind_kts = op_kts
+            ind_kts = f"0;{fmt_kt_float(slot_kf1)}"
         elif idx == len(line_windows) - 1:
             ind_vals = f"#21262d;{active_col}"
-            ind_kts = op_kts
+            ind_kts = f"0;{fmt_kt_float(slot_kf0)}"
         else:
             ind_vals = f"#21262d;{active_col};#21262d"
-            ind_kts = op_kts
+            ind_kts = f"0;{fmt_kt_float(slot_kf0)};{fmt_kt_float(slot_kf1)}"
+
         indicator_rects.append(
             f'    <rect x="{ix:.1f}" y="163" width="12" height="3" rx="1.5" fill="#21262d">'
             f'<animate attributeName="fill" calcMode="discrete" values="{ind_vals}" keyTimes="{ind_kts}" dur="{total_dur:.2f}s" repeatCount="indefinite"/>'
             f'</rect>'
         )
 
-    # Format cursor X discrete series
+    # Assemble global cursor discrete X schedule (compress consecutive identical positions cleanly except t=0)
+    sorted_cur_kfs = sorted(cursor_x_map.keys())
     cur_kts = []
     cur_x_vals = []
-    last_k = -1.0
-    for et, cx in cursor_x_events:
-        kf = round(et / total_dur, 5)
-        if kf >= 1.0 or kf <= last_k:
-            continue
-        cur_kts.append("0" if kf == 0.0 else f"{kf:.5f}".rstrip("0").rstrip("."))
-        cur_x_vals.append(f"{cx:.1f}")
-        last_k = kf
+    prev_cx = None
+    for kf in sorted_cur_kfs:
+        cx_str = cursor_x_map[kf]
+        if kf == 0.0 or cx_str != prev_cx:
+            cur_kts.append(fmt_kt_float(kf))
+            cur_x_vals.append(cx_str)
+            prev_cx = cx_str
 
-    cf_kts = ["0" if round(et / total_dur, 5) == 0.0 else f"{round(et / total_dur, 5):.5f}".rstrip("0").rstrip(".") for et, _ in cursor_fill_events]
+    cf_kts = [fmt_kt_float(kf) for kf, _ in cursor_fill_events]
     cf_vals = [col for _, col in cursor_fill_events]
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 190" role="img" aria-label="Mohammad Mahmudul Kabir Fahmid - CSE Undergrad at University of Dhaka">
@@ -252,13 +264,14 @@ def build_banner(out_path: str):
       fill: url(#titleShimmer);
     }}
     .term-prompt {{
-      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-      font-size: 13px;
+      font-family: Menlo, Monaco, "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
+      font-size: 14px;
       font-weight: 700;
+      fill: #39d353;
     }}
     .term-text {{
-      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-      font-size: 12.6px;
+      font-family: Menlo, Monaco, "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
+      font-size: {FONT_SIZE}px;
       font-weight: 500;
     }}
     .hud-trace {{
@@ -291,52 +304,52 @@ def build_banner(out_path: str):
 
     <!-- Left circuit traces + traveling glowing data pulses -->
     <g opacity="0.88">
-      <path id="lTrace1" class="hud-trace" d="M 18 48 H 54 L 68 62 H 92"/>
-      <path id="lTrace2" class="hud-trace" d="M 18 94 H 72"/>
-      <path id="lTrace3" class="hud-trace" d="M 18 140 H 54 L 68 126 H 86"/>
+      <path class="hud-trace" d="M 18 48 H 54 L 68 62 H 92"/>
+      <path class="hud-trace" d="M 18 90 H 66"/>
+      <path class="hud-trace" d="M 18 144 H 46 L 58 130 H 68"/>
 
       <path d="M 18 48 H 54 L 68 62 H 92" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="16 90">
         <animate attributeName="stroke-dashoffset" from="106" to="0" dur="2.6s" repeatCount="indefinite"/>
       </path>
-      <path d="M 18 140 H 54 L 68 126 H 86" fill="none" stroke="#58a6ff" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="14 86">
+      <path d="M 18 144 H 46 L 58 130 H 68" fill="none" stroke="#58a6ff" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="14 86">
         <animate attributeName="stroke-dashoffset" from="100" to="0" dur="3.1s" begin="0.9s" repeatCount="indefinite"/>
       </path>
       <circle r="2.2" fill="#39d353" filter="url(#pulseGlow)">
         <animateMotion dur="2.6s" repeatCount="indefinite" path="M 18 48 H 54 L 68 62 H 92"/>
       </circle>
       <circle r="2.0" fill="#58a6ff" filter="url(#pulseGlow)">
-        <animateMotion dur="2.9s" begin="1.2s" repeatCount="indefinite" path="M 18 94 H 72"/>
+        <animateMotion dur="2.9s" begin="1.2s" repeatCount="indefinite" path="M 18 90 H 66"/>
       </circle>
 
       <circle cx="92" cy="62" r="2.5" fill="#39d353">
         <animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="72" cy="94" r="2.2" fill="#58a6ff" opacity="0.8"/>
-      <circle cx="86" cy="126" r="2.2" fill="#39d353" opacity="0.65"/>
+      <circle cx="66" cy="90" r="2.2" fill="#58a6ff" opacity="0.8"/>
+      <circle cx="68" cy="130" r="2.2" fill="#39d353" opacity="0.65"/>
     </g>
 
     <!-- Right circuit traces + traveling glowing data pulses -->
     <g opacity="0.88">
       <path class="hud-trace" d="M 882 48 H 846 L 832 62 H 808"/>
-      <path class="hud-trace" d="M 882 94 H 828"/>
-      <path class="hud-trace" d="M 882 140 H 846 L 832 126 H 814"/>
+      <path class="hud-trace" d="M 882 90 H 834"/>
+      <path class="hud-trace" d="M 882 144 H 854 L 842 130 H 832"/>
 
       <path d="M 882 48 H 846 L 832 62 H 808" fill="none" stroke="#58a6ff" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="16 90">
         <animate attributeName="stroke-dashoffset" from="106" to="0" dur="2.8s" begin="0.5s" repeatCount="indefinite"/>
       </path>
-      <path d="M 882 140 H 846 L 832 126 H 814" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="14 86">
+      <path d="M 882 144 H 854 L 842 130 H 832" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="14 86">
         <animate attributeName="stroke-dashoffset" from="100" to="0" dur="3.0s" begin="1.4s" repeatCount="indefinite"/>
       </path>
       <circle r="2.2" fill="#58a6ff" filter="url(#pulseGlow)">
         <animateMotion dur="2.8s" begin="0.5s" repeatCount="indefinite" path="M 882 48 H 846 L 832 62 H 808"/>
       </circle>
       <circle r="2.0" fill="#39d353" filter="url(#pulseGlow)">
-        <animateMotion dur="3.0s" begin="1.4s" repeatCount="indefinite" path="M 882 140 H 846 L 832 126 H 814"/>
+        <animateMotion dur="3.0s" begin="1.4s" repeatCount="indefinite" path="M 882 144 H 854 L 842 130 H 832"/>
       </circle>
 
       <circle cx="808" cy="62" r="2.2" fill="#58a6ff" opacity="0.7"/>
-      <circle cx="828" cy="94" r="2.2" fill="#39d353" opacity="0.8"/>
-      <circle cx="814" cy="126" r="2.5" fill="#58a6ff">
+      <circle cx="834" cy="90" r="2.2" fill="#39d353" opacity="0.8"/>
+      <circle cx="832" cy="130" r="2.5" fill="#58a6ff">
         <animate attributeName="opacity" values="0.35;1;0.35" dur="3.0s" begin="1.1s" repeatCount="indefinite"/>
       </circle>
     </g>
@@ -368,15 +381,18 @@ def build_banner(out_path: str):
     <rect x="270" y="77" width="360" height="2" rx="1" fill="url(#accentLine)"/>
 
     <!-- Recessed Terminal Console Bar -->
-    <rect x="98" y="96" width="704" height="50" rx="10" fill="#090d13" stroke="#21262d" stroke-width="1.2"/>
-    <path d="M 98 108 V 106 Q 98 96 108 96 H 114" fill="none" stroke="#39d353" stroke-opacity="0.55" stroke-width="1.2"/>
-    <path d="M 786 146 H 792 Q 802 146 802 136 V 134" fill="none" stroke="#58a6ff" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="80" y="96" width="740" height="50" rx="10" fill="#090d13" stroke="#21262d" stroke-width="1.2"/>
+    <path d="M 80 108 V 106 Q 80 96 90 96 H 96" fill="none" stroke="#39d353" stroke-opacity="0.55" stroke-width="1.2"/>
+    <path d="M 804 146 H 810 Q 820 146 820 136 V 134" fill="none" stroke="#58a6ff" stroke-opacity="0.55" stroke-width="1.2"/>
 
-    <!-- Cycling Typewriter Lines (Strictly Non-Overlapping) -->
-{chr(10).join(line_groups)}
+    <!-- Static Fixed Left-Aligned Terminal Prompt (Never Jumps) -->
+    <text x="{PROMPT_X:.1f}" y="126.5" class="term-prompt">&gt;</text>
+
+    <!-- Cycling Typewriter Lines (Strictly opacity=0 whenever visible_chars==0) -->
+{chr(10).join(text_elements)}
 
     <!-- Synchronized Moving & Blinking Terminal Block Cursor -->
-    <rect x="{cur_x_vals[0]}" y="113" width="6.8" height="16" rx="1.5" fill="{cf_vals[0]}">
+    <rect x="{cur_x_vals[0]}" y="113" width="7.4" height="16" rx="1.5" fill="{cf_vals[0]}">
       <animate attributeName="x" calcMode="discrete" values="{";".join(cur_x_vals)}" keyTimes="{";".join(cur_kts)}" dur="{total_dur:.2f}s" repeatCount="indefinite"/>
       <animate attributeName="fill" calcMode="discrete" values="{";".join(cf_vals)}" keyTimes="{";".join(cf_kts)}" dur="{total_dur:.2f}s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="1;1;0.18;0.18" keyTimes="0;0.52;0.55;1" dur="0.72s" repeatCount="indefinite"/>

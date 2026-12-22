@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="Mohammad Mahmudul Kabir Fahmid" width="100%" />
+  <img src="./assets/banner.svg?v=3" alt="Mohammad Mahmudul Kabir Fahmid" width="100%" />
 </p>
 
 <p align="center">
