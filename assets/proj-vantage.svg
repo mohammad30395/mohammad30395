@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 430 165" role="img" aria-label="Vantage Robotics Simulation Suite — 3D Robotics Simulator">
+  <defs>
+    <linearGradient id="leftBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#39d353"/>
+      <stop offset="100%" stop-color="#26a641"/>
+    </linearGradient>
+    <radialGradient id="cardGlow" cx="92%" cy="8%" r="55%">
+      <stop offset="0%" stop-color="#39d353" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#39d353" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cardClip">
+      <rect x="0.75" y="0.75" width="428.5" height="163.5" rx="12"/>
+    </clipPath>
+  </defs>
+  <style>
+    .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14.5px; font-weight: 700; fill: #f0f6fc; }
+    .cat { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.3px; fill: #56d364; }
+    .desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: #8b949e; }
+    .pill-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 600; }
+    .repo { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 10.5px; fill: #8b949e; }
+    .cta { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #39d353; }
+  </style>
+  <g clip-path="url(#cardClip)">
+    <rect width="430" height="165" fill="#161b22"/>
+    <rect width="430" height="165" fill="url(#cardGlow)"/>
+    <rect x="0" y="0" width="4" height="165" fill="url(#leftBar)"/>
+
+    <!-- Header -->
+    <text x="20" y="34" class="title">Vantage Robotics Simulation Suite</text>
+    <rect x="330" y="19" width="80" height="20" rx="10" fill="#39d353" fill-opacity="0.14" stroke="#39d353" stroke-opacity="0.45" stroke-width="0.9"/>
+    <text x="370" y="32.3" text-anchor="middle" class="cat">3D Robotics</text>
+
+    <!-- Description -->
+    <text x="20" y="59" class="desc">Six-axis robot arm simulator with real-time forward</text>
+    <text x="20" y="77" class="desc">&amp; inverse kinematics and voice-driven controls.</text>
+
+    <!-- Tech pills -->
+    <rect x="20" y="95" width="62" height="22" rx="11" fill="#8b949e" fill-opacity="0.18" stroke="#8b949e" stroke-opacity="0.48" stroke-width="0.9"/>
+    <text x="51" y="109.5" text-anchor="middle" class="pill-txt" fill="#e6edf3">Next.js</text>
+
+    <rect x="89" y="95" width="82" height="22" rx="11" fill="#3178c6" fill-opacity="0.22" stroke="#58a6ff" stroke-opacity="0.50" stroke-width="0.9"/>
+    <text x="130" y="109.5" text-anchor="middle" class="pill-txt" fill="#79c0ff">TypeScript</text>
+
+    <rect x="178" y="95" width="68" height="22" rx="11" fill="#39d353" fill-opacity="0.16" stroke="#39d353" stroke-opacity="0.48" stroke-width="0.9"/>
+    <text x="212" y="109.5" text-anchor="middle" class="pill-txt" fill="#56d364">Three.js</text>
+
+    <rect x="253" y="95" width="120" height="22" rx="11" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="0.9"/>
+    <text x="313" y="109.5" text-anchor="middle" class="pill-txt" fill="#7dd3fc">React Three Fiber</text>
+
+    <!-- Footer -->
+    <line x1="20" y1="131" x2="410" y2="131" stroke="#21262d" stroke-width="1"/>
+    <text x="20" y="149.5" class="repo">mohammad30395/TECHATHON_DU_Synapse</text>
+    <text x="410" y="149.5" text-anchor="end" class="cta">GitHub Repo ↗</text>
+  </g>
+  <rect x="0.75" y="0.75" width="428.5" height="163.5" rx="12" fill="none" stroke="#30363d" stroke-width="1.2"/>
+</svg>

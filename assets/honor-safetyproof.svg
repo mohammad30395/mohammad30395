@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 280 112" role="img" aria-label="First Prize — CoU AI Hackathon 2026 — SafetyProof AI">
+  <defs>
+    <linearGradient id="accentGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d29922"/>
+      <stop offset="100%" stop-color="#f2cc60"/>
+    </linearGradient>
+    <radialGradient id="glowGold" cx="15%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#d29922" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#d29922" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cardClip">
+      <rect x="0.75" y="0.75" width="278.5" height="110.5" rx="12"/>
+    </clipPath>
+  </defs>
+  <style>
+    .pill { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 0.6px; fill: #f2cc60; }
+    .event { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #f0f6fc; }
+    .org { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: #8b949e; }
+    .proj { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #e6edf3; }
+    .cta { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 600; fill: #e3b341; }
+  </style>
+  <g clip-path="url(#cardClip)">
+    <rect width="280" height="112" fill="#161b22"/>
+    <rect width="280" height="112" fill="url(#glowGold)"/>
+    <rect x="0" y="0" width="280" height="3.5" fill="url(#accentGold)"/>
+
+    <!-- Award pill -->
+    <rect x="16" y="15" width="84" height="19" rx="9.5" fill="#d29922" fill-opacity="0.16" stroke="#d29922" stroke-opacity="0.48" stroke-width="0.9"/>
+    <text x="58" y="27.8" text-anchor="middle" class="pill">FIRST PRIZE</text>
+
+    <!-- Event & Organization -->
+    <text x="16" y="53" class="event">CoU AI Hackathon 2026</text>
+    <text x="16" y="70" class="org">Comilla University</text>
+
+    <!-- Footer divider & project -->
+    <line x1="16" y1="81" x2="264" y2="81" stroke="#21262d" stroke-width="1"/>
+    <circle cx="20" cy="96" r="3" fill="#d29922"/>
+    <text x="29" y="99.5" class="proj">SafetyProof AI</text>
+    <text x="264" y="99" text-anchor="end" class="cta">Repo ↗</text>
+  </g>
+  <rect x="0.75" y="0.75" width="278.5" height="110.5" rx="12" fill="none" stroke="#30363d" stroke-width="1.2"/>
+</svg>
