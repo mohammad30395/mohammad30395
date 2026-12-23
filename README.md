@@ -4,10 +4,6 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/mohammad-mahmudul-kabir-fahmid-316498306" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://tryhackme.com/p/mohammad2005" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/TryHackMe-212C42?style=for-the-badge&logo=tryhackme&logoColor=88CC14" alt="TryHackMe" /></a>
-  <a href="https://codeforces.com/profile/unsEEn-tErminat0r" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Codeforces-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white" alt="Codeforces" /></a>
-  <a href="https://leetcode.com/u/ne1REIvFxC/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=000000" alt="LeetCode" /></a>
-  <a href="https://www.codechef.com/users/codehunter3116" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/CodeChef-5B4638?style=for-the-badge&logo=codechef&logoColor=white" alt="CodeChef" /></a>
   <a href="mailto:mohammadmahmudulkabir-2023715983@cs.du.ac.bd"><img src="https://img.shields.io/badge/Email-238636?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
 
@@ -18,7 +14,7 @@
 ```python
 class Fahmid:
     university = "University of Dhaka"
-    degree     = "B.Sc. in Computer Science & Engineering (2024–2028)"
+    degree     = "B.Sc. in Computer Science & Engineering"
     focus      = [
         "Cybersecurity & Security Analysis",
         "Data Analytics & Data Science",
@@ -29,7 +25,7 @@ class Fahmid:
     mindset    = "Break problems down to first principles, then engineer something resilient."
 ```
 
-- **Security & Problem Solving:** Actively sharpening offensive/defensive instincts on TryHackMe while competing on Codeforces, LeetCode, and CodeChef.
+- **Security & Problem Solving:** Actively sharpening offensive/defensive security instincts alongside algorithmic problem solving.
 - **Systems & Data:** Designing structured relational backends, analytical pipelines, and clean full-stack web architectures.
 - **Interactive Worlds:** Building real-time 3D robotics kinematics, stealth AI mechanics, and browser-native physics games.
 
