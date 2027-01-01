@@ -103,6 +103,7 @@
   <text x="643.0" y="49" class="axis-label">Oct</text>
   <text x="703.0" y="49" class="axis-label">Nov</text>
   <text x="778.0" y="49" class="axis-label">Dec</text>
+  <text x="838.0" y="49" class="axis-label">Jan</text>
   <text x="42" y="83.5" text-anchor="end" class="axis-label">Mon</text>
   <text x="42" y="113.5" text-anchor="end" class="axis-label">Wed</text>
   <text x="42" y="143.5" text-anchor="end" class="axis-label">Fri</text>
